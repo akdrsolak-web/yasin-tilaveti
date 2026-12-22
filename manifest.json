@@ -1,0 +1,18 @@
+{
+  "name": "Yasin-i Şerif — Tek Tuşla Tilavet",
+  "short_name": "Yasin Oku",
+  "description": "Tek tuşla Yasin-i Şerif tilaveti, ayet ayet senkron takip, Türkçe okunuş, Diyanet meali ve günlük okuma takibi.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#145a43",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
