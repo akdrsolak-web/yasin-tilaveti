@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yasin-i Şerif — Tek Tuşla Tilavet</title>
+  <meta name="description" content="Tek tuşla Yasin-i Şerif tilaveti, 83 ayet senkron takip, Türkçe okunuş, Diyanet meali ve günlük okuma takibi." />
+  <meta name="theme-color" content="#145a43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Yasin Oku" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ornament" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">يس</div>
+      <div>
+        <div class="brand-title">Yasin-i Şerif</div>
+        <div class="brand-sub">36. Sure · 83 Ayet · Mekke</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btnTracker" class="pill-btn" type="button" title="Günlük Yasin Takibi">
+        <span class="dot" id="todayDot"></span>
+        <span id="trackerSummary">Bugün: Bekliyor · 0 Seri</span>
+      </button>
+      <button id="btnDua" class="pill-btn" type="button" title="Yasin Duası">
+        Yasin Duası
+      </button>
+      <button id="btnTheme" class="icon-btn" type="button" aria-label="Tema değiştir" title="Gündüz / Gece Teması">
+        <span id="themeIcon">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero One-Tap Player Card -->
+    <section class="hero-card" aria-label="Tek tuşla Yasin tilaveti">
+      <div class="hero-top-row">
+        <div class="mode-switch" role="tablist" aria-label="Tilavet modu">
+          <button class="mode-btn active" id="modeSynced" role="tab" aria-selected="true" type="button">
+            Ayet Ayet Takip
+          </button>
+          <button class="mode-btn" id="modeOffline" role="tab" aria-selected="false" type="button">
+            Tek Parça (Çevrimdışı)
+          </button>
+        </div>
+
+        <div class="reciter-wrap" id="reciterWrap">
+          <label for="reciterSelect" class="sr-only">Hafız Seç</label>
+          <select id="reciterSelect" class="select-pill" title="Hafız seçimi">
+            <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+            <option value="ar.husary">Mahmud Halil el-Husari</option>
+            <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- The Giant 1-Click Button -->
+      <div class="play-stage">
+        <button id="heroPlayBtn" class="hero-play-btn" type="button" aria-label="Yasin-i Şerif Oku">
+          <span class="pulse-ring"></span>
+          <span class="pulse-ring delay"></span>
+          <span class="play-icon" id="heroPlayIcon" aria-hidden="true">▶</span>
+          <span class="play-label" id="heroPlayLabel">Yasin Oku</span>
+        </button>
+
+        <div class="now-playing-info">
+          <div class="status-badge" id="statusBadge">Tek tuşla başlat · Boşluk (Space) tuşu da çalışır</div>
+          <h1 class="surah-arabic-title" lang="ar" dir="rtl">سُورَةُ يسٓ</h1>
+          <div class="wave-bars" id="waveBars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress & Transport Controls -->
+      <div class="player-bar">
+        <div class="progress-meta">
+          <span id="currentLabel">Ayet 1 / 83</span>
+          <span id="timeDisplay">00:00 / 00:00</span>
+        </div>
+
+        <div class="progress-track-wrap">
+          <input type="range" id="progressSlider" min="0" max="100" value="0" step="0.1" aria-label="İlerleme" />
+        </div>
+
+        <div class="transport-row">
+          <div class="transport-group">
+            <button id="btnPrev" class="ctrl-btn" type="button" title="Önceki Ayet / -15 sn">⏮</button>
+            <button id="btnStop" class="ctrl-btn" type="button" title="Başa Sar ve Durdur">⏹</button>
+            <button id="btnNext" class="ctrl-btn" type="button" title="Sonraki Ayet / +15 sn">⏭</button>
+          </div>
+
+          <div class="transport-group">
+            <button id="btnSpeed" class="ctrl-chip" type="button" title="Okuma hızı">1.0x</button>
+            <button id="btnRepeat" class="ctrl-chip" type="button" title="Tekrar modu">Tekrar: Kapalı</button>
+            <button id="btnAutoScroll" class="ctrl-chip active" type="button" title="Aktif ayete otomatik kaydır">Oto Takip: Açık</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jumps -->
+      <div class="quick-jumps" aria-label="Hızlı geçişler">
+        <span class="qj-label">Hızlı Geçiş:</span>
+        <button class="qj-chip" data-jump="1" type="button">1. Ayet (Yâ-Sîn)</button>
+        <button class="qj-chip" data-jump="13" type="button">13. Ayet (Ashâb-ı Karye)</button>
+        <button class="qj-chip" data-jump="58" type="button">58. Ayet (Selâmün Kavlen)</button>
+        <button class="qj-chip" data-jump="82" type="button">82. Ayet (Kün Fe Yekün)</button>
+      </div>
+    </section>
+
+    <!-- Display Preferences Toolbar -->
+    <section class="toolbar" aria-label="Görünüm ayarları">
+      <div class="toggle-group">
+        <button class="toggle-chip active" id="toggleArabic" type="button">Arapça</button>
+        <button class="toggle-chip active" id="toggleLat" type="button">Türkçe Okunuş</button>
+        <button class="toggle-chip active" id="toggleMeal" type="button">Diyanet Meali</button>
+      </div>
+
+      <div class="font-controls">
+        <span class="font-label">Yazı:</span>
+        <button id="fontDown" class="small-btn" type="button" aria-label="Yazıyı küçült">A−</button>
+        <button id="fontUp" class="small-btn" type="button" aria-label="Yazıyı büyüt">A+</button>
+        <button id="btnMarkToday" class="mark-btn" type="button">Bugün Okudum ✓</button>
+      </div>
+    </section>
+
+    <!-- Besmele Header -->
+    <div class="bismillah-card" aria-label="Besmele">
+      <div class="bismillah-ar" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <div class="bismillah-tr">Rahmân ve Rahîm olan Allah'ın adıyla</div>
+    </div>
+
+    <!-- Ayahs List (83 Ayahs rendered dynamically) -->
+    <section id="ayahList" class="ayah-list" aria-label="Yasin Suresi ayetleri"></section>
+
+    <!-- Completion Footer Card -->
+    <section class="completion-card">
+      <div class="sadaqallah" lang="ar" dir="rtl">صَدَقَ اللّٰهُ الْعَظِيمُ</div>
+      <p class="completion-sub">Azîm olan Allah doğru söyledi. Yasin-i Şerif'i tamamladığınızda bağışlama duasını okuyabilirsiniz.</p>
+      <div class="completion-actions">
+        <button id="btnOpenDuaBottom" class="primary-outline-btn" type="button">Yasin Bağışlama Duasını Aç</button>
+        <button id="btnRestartBottom" class="primary-solid-btn" type="button">Baştan Dinle</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Mini Player (appears when scrolled past hero) -->
+  <div id="miniPlayer" class="mini-player" aria-hidden="true">
+    <button id="miniPlayBtn" class="mini-play-btn" type="button" aria-label="Oynat veya duraklat">▶</button>
+    <div class="mini-info">
+      <div class="mini-title" id="miniTitle">Yasin-i Şerif · Ayet 1 / 83</div>
+      <div class="mini-sub" id="miniSub">Mishary Rashid Alafasy</div>
+    </div>
+    <div class="mini-actions">
+      <button id="miniPrev" class="mini-ctrl" type="button" title="Önceki">⏮</button>
+      <button id="miniFocus" class="mini-ctrl" type="button" title="Aktif ayete git">◎</button>
+      <button id="miniNext" class="mini-ctrl" type="button" title="Sonraki">⏭</button>
+    </div>
+  </div>
+
+  <!-- Daily Tracker Modal -->
+  <div id="trackerModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="trackerModalTitle">
+      <div class="modal-header">
+        <h2 id="trackerModalTitle">Günlük Yasin Takibi</h2>
+        <button class="modal-close" data-close="trackerModal" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statToday">Bekliyor</div>
+            <div class="stat-lbl">Bugün</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statStreak">0</div>
+            <div class="stat-lbl">Günlük Seri</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statTotal">0</div>
+            <div class="stat-lbl">Toplam Yasin</div>
+          </div>
+        </div>
+
+        <div class="calendar-section">
+          <div class="section-mini-title">Son 14 Gün</div>
+          <div id="historyGrid" class="history-grid"></div>
+        </div>
+
+        <div class="reminder-box">
+          <div>
+            <div class="section-mini-title">Günlük Hatırlatma Saati</div>
+            <p class="muted-note">Uygulama açıkken seçtiğin saatte nazik hatırlatma gösterir ve tek tıkla başlatmanı sağlar.</p>
+          </div>
+          <div class="reminder-controls">
+            <input type="time" id="reminderTime" value="09:00" />
+            <label class="switch-inline">
+              <input type="checkbox" id="reminderEnabled" />
+              <span>Aktif</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button id="btnModalMarkToday" class="primary-solid-btn" type="button">Bugünü Tamamlandı İşaretle</button>
+          <button id="btnResetHistory" class="danger-link-btn" type="button">Kayıtları Sıfırla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yasin Duası Modal -->
+  <div id="duaModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="duaModalTitle">
+      <div class="modal-header">
+        <h2 id="duaModalTitle">Yasin-i Şerif Bağışlama Duası</h2>
+        <button class="modal-close" data-close="duaModal" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body dua-body">
+        <p class="dua-bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+        <p>Allah'ım! Okuduğumuz ve dinlediğimiz Yasin-i Şerif'ten hâsıl olan sevabı; evvelâ iki cihan serveri, sevgili Peygamberimiz Hz. Muhammed Mustafa (s.a.v.) Efendimizin mübarek ruhlarına hediye eyledik, vasıl eyle Allah'ım.</p>
+        <p>Diğer bütün peygamberlerin, sahabe-i kirâmın, evliyaullâhın, şehitlerimizin, anne-babalarımızın, akrabalarımızın ve tüm vefat etmiş mümin ve müminelerin ruhlarına ayrı ayrı hediye eyledik, kabirlerini nur, makamlarını âlî eyle Allah'ım.</p>
+        <p>Bizlere Kur'an-ı Kerim'in nuruyla aydınlanmayı, gönüllerimize huzur, hanelerimize bereket, hastalarımıza şifa, dertlilerimize deva, borçlularımıza eda nasip eyle. Dualarımızı dergâh-ı izzetinde kabul eyle Allah'ım.</p>
+        <p class="dua-amin">Âmin. El-Fâtiha.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden Audio Elements -->
+  <audio id="audioPlayer" preload="auto"></audio>
+
+  <script src="yasin-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
